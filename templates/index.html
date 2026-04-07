@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎮 Rock Paper Scissors</h1>
+
+    <p class="instruction">Choose one option:</p>
+
+    <div class="buttons">
+        <button onclick="playGame('rock')">🪨 Rock</button>
+        <button onclick="playGame('paper')">📄 Paper</button>
+        <button onclick="playGame('scissors')">✂️ Scissors</button>
+    </div>
+
+    <div class="result-box" id="result-box" style="display: none;">
+        <div class="battle-arena">
+            <div class="player-side">
+                <strong>You</strong>
+                <span id="user-choice" class="choice-emoji"></span>
+            </div>
+            <div class="vs-text">VS</div>
+            <div class="computer-side">
+                <strong>Computer</strong>
+                <span id="computer-choice" class="choice-emoji"></span>
+            </div>
+        </div>
+        <h2 id="result"></h2>
+    </div>
+
+    <div class="score-box">
+        <h3>Score</h3>
+        <p>User: <span id="user-score">0</span></p>
+        <p>Computer: <span id="computer-score">0</span></p>
+    </div>
+
+    <button class="reset-btn" onclick="resetScore()">🔄 Reset Score</button>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
